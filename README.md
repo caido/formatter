@@ -40,6 +40,18 @@ outputs = { self, caido-formatter, ... }:
 
 `modules` defaults to `[]`. Each entry can be an attribute set, a module function, or a path to a module (for example, `./treefmt.nix`). The normal Nix module merge rules apply, so `settings.excludes` adds project-relative patterns without replacing shared exclusions. Both `nix fmt` and `nix run .#formatting-check` use the merged configuration. Projects that don't need extra configuration can keep using `forProject self`.
 
+### Format SQLite files
+
+SQL uses SQLFluff with the PostgreSQL dialect by default. To use Sqruff with the shared SQLite configuration, set `sqlDialect = "sqlite";` at the top level of a project module.
+
+```nix
+outputs = { self, caido-formatter, ... }:
+  caido-formatter.lib.forProjectWith {
+    source = self;
+    modules = [ { sqlDialect = "sqlite"; } ];
+  };
+```
+
 ## Configs
 
 `treefmt.nix` selects formatters and files patterns. For formatter that supports it, the config is expressed in their standard config file in `config/`.
@@ -51,19 +63,20 @@ configs/
   rustfmt.toml
   stylua.toml
   sqlfluff.ini
+  sqruff.ini
   ...
 ```
 
 The language mapping is:
 
-| Files                                                                 | Formatter                    |
-| --------------------------------------------------------------------- | ---------------------------- |
-| JavaScript, TypeScript, Vue, HTML, CSS, JSON, GraphQL, Markdown, YAML | Oxfmt                        |
-| Python                                                                | Ruff                         |
-| Rust                                                                  | rustfmt, pinned nightly      |
-| Terraform/OpenTofu                                                    | OpenTofu                     |
-| Shell                                                                 | shfmt                        |
-| Lua/Luau                                                              | StyLua                       |
-| Nix                                                                   | nixfmt                       |
-| Toml                                                                  | taplo                        |
-| SQL                                                                   | SQLFluff, PostgreSQL dialect |
+| Files                                                                 | Formatter                                  |
+| --------------------------------------------------------------------- | ------------------------------------------ |
+| JavaScript, TypeScript, Vue, HTML, CSS, JSON, GraphQL, Markdown, YAML | Oxfmt                                      |
+| Python                                                                | Ruff                                       |
+| Rust                                                                  | rustfmt, pinned nightly                    |
+| Terraform/OpenTofu                                                    | OpenTofu                                   |
+| Shell                                                                 | shfmt                                      |
+| Lua/Luau                                                              | StyLua                                     |
+| Nix                                                                   | nixfmt                                     |
+| Toml                                                                  | taplo                                      |
+| SQL                                                                   | SQLFluff for PostgreSQL, Sqruff for SQLite |
