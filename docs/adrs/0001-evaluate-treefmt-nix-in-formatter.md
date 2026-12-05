@@ -16,9 +16,9 @@ Use a locked Nix flake and one shared treefmt-nix configuration in `caido/format
 
 By default, repositories use `lib.forProject self` to expose `nix fmt` and a formatting-only `nix flake check`. Repositories that need project-specific configuration can use `lib.forProjectWith` to merge project-specific treefmt-nix modules into the shared configuration for both commands. Use treefmt-nix’s module evaluation and standard formatting check without a custom test suite. The requested interface is Nix only, with no separate task layer.
 
-We request a scoped exception for this Nix-only experimental repository. We do not claim that an organization-wide exception has already been approved.
+We request a scoped exception to the approved tool list so this Nix-only experimental repository can use treefmt. We do not claim that an organization-wide exception has already been approved.
 
-CI uses the Determinate Nix installer and Magic Nix Cache for this experiment. We request a scoped exception so CI caching is not limited to Rust work. Configuration validation and formatting run as separate jobs.
+We use the Determinate Nix installer and Magic Nix Cache for this experiment. We request a scoped exception so CI caching is not limited to Rust work. We run configuration validation and formatting as separate jobs.
 
 Keep this experiment confined to the shared formatter repository. Do not change the approved tooling standard or migrate consuming repositories as part of this PR. Maintainer acceptance of this proposal and its scoped exception is required before adopting it beyond the experiment.
 
