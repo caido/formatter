@@ -8,7 +8,7 @@ Date: 2026-11-09
 
 This repository was created to explore shared treefmt configuration for Caido. The requested PR evaluates using treefmt-nix to supply the formatter binaries, their settings and the treefmt configuration together.
 
-Treefmt is outside the approved tool list. Whether this Nix-only experimental repository gets a scoped exception is open.
+Treefmt is outside the approved tool list.
 
 ## Proposed decision
 
@@ -18,7 +18,7 @@ By default, repositories use `lib.forProject self` to expose `nix fmt` and a for
 
 We request a scoped exception to the approved tool list so this Nix-only experimental repository can use treefmt. We do not claim that an organization-wide exception has already been approved.
 
-We use the Determinate Nix installer and Magic Nix Cache for this experiment. We request a scoped exception so CI caching is not limited to Rust work. We run configuration validation and formatting as separate jobs.
+We use the Determinate Nix installer and Magic Nix Cache for this experiment, as requested. We request a scoped exception so CI caching is not limited to Rust work. We run configuration validation and formatting as separate jobs.
 
 Keep this experiment confined to the shared formatter repository. Do not change the approved tooling standard or migrate consuming repositories as part of this PR. Maintainer acceptance of this proposal and its scoped exception is required before adopting it beyond the experiment.
 
