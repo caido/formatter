@@ -114,6 +114,13 @@ in
       }
       (lib.mkIf config.programs.sqlfluff.enable {
         sqlfluff.options = [
+          # treefmt-nix passes `--processes 0`. treefmt <= 2.6.0 starts
+          # formatters with stdin closed, which makes sqlfluff's spawned
+          # workers crash and respawn forever on macOS. The last
+          # `--processes` wins. Remove once nixpkgs ships a treefmt with
+          # https://github.com/numtide/treefmt/issues/734 fixed.
+          "--processes"
+          "1"
           "--ignore-local-config"
           "--disregard-sqlfluffignores"
           "--config"
